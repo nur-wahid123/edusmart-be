@@ -16,6 +16,6 @@ export const getDatabaseConfig = (
   password: configService.get('DB_PASSWORD', 'postgres'),
   database: configService.get('DB_NAME', 'edusmart'),
   entities: [Teacher, Student, QuestionPack, Exam, ExamResult],
-  synchronize: configService.get('NODE_ENV') !== 'production',
+  synchronize: false, // Use migrations instead of synchronize
   logging: configService.get('NODE_ENV') === 'development',
 });
