@@ -6,13 +6,11 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { redisStore } from 'cache-manager-redis-yet';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { getDatabaseConfig } from './config/database.config';
-import { AuthModule } from './auth/auth.module';
-import { StudentsModule } from './students/students.module';
-import { QuestionPacksModule } from './question-packs/question-packs.module';
-import { ExamsModule } from './exams/exams.module';
-import { ExamResultsModule } from './exam-results/exam-results.module';
-import { MinioModule } from './minio/minio.module';
+import { typeOrmAsyncConfig } from './commons/config/database.config';
+import { QuestionModule } from './modules/question/question.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { SchoolModule } from './modules/school/school.module';
+import { ImageModule } from './modules/image/image.module';
 
 @Module({
   imports: [
@@ -20,11 +18,7 @@ import { MinioModule } from './minio/minio.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => getDatabaseConfig(configService),
-      inject: [ConfigService],
-    }),
+    TypeOrmModule.forRootAsync(typeOrmAsyncConfig),
     CacheModule.registerAsync({
       isGlobal: true,
       imports: [ConfigModule],
@@ -57,11 +51,14 @@ import { MinioModule } from './minio/minio.module';
       },
     ]),
     AuthModule,
-    StudentsModule,
-    QuestionPacksModule,
-    ExamsModule,
-    ExamResultsModule,
-    MinioModule,
+    // StudentsModule,
+    // QuestionPacksModule,
+    // ExamsModule,
+    // ExamResultsModule,
+    // MinioModule,
+    QuestionModule,
+    SchoolModule,
+    ImageModule
   ],
   controllers: [AppController],
   providers: [AppService],

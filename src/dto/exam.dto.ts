@@ -5,7 +5,7 @@ export class ExamStructureDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  packId: string;
+  packid: number;
 
   @ApiProperty()
   @IsNumber()

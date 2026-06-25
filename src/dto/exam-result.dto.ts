@@ -10,7 +10,7 @@ export class CreateExamResultDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  studentId: string;
+  studentid: number;
 
   @ApiProperty()
   @IsString()
@@ -20,7 +20,7 @@ export class CreateExamResultDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  examId: string;
+  examid: number;
 
   @ApiProperty()
   @IsString()
@@ -30,7 +30,7 @@ export class CreateExamResultDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  teacherId: string;
+  teacherid: number;
 
   @ApiProperty({ type: [Object] })
   questions: any[];

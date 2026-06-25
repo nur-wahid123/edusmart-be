@@ -5,7 +5,7 @@ export class TeacherLoginDto {
   @ApiProperty({ example: 'GA1024' })
   @IsString()
   @IsNotEmpty()
-  teacherId: string;
+  teacherid: number;
 
   @ApiProperty({ example: '123456' })
   @IsString()
