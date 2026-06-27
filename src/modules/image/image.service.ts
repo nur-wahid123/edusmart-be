@@ -4,12 +4,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { UpdateImageDto } from './dto/update-image.dto';
-import { QueryRunner } from 'typeorm';
 import { ImageRepository } from 'src/repositories/image.repository';
 import { ImageLinkRepository } from 'src/repositories/image-link.repository';
-import { MinioService } from '../minio/minio.service';
+import { QueryRunner } from 'typeorm';
 import { ImageLinks } from 'src/entities/image-links.entity';
 import { ImageEntity } from 'src/entities/image.entity';
+import { MinioService } from '../minio/minio.service';
 
 @Injectable()
 export class ImageService {

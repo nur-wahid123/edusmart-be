@@ -1,4 +1,4 @@
-import { Entity, PrimaryColumn, Column, OneToMany, OneToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, OneToMany, OneToOne, JoinColumn, PrimaryGeneratedColumn } from 'typeorm';
 import { CommonBaseEntity } from './common-base.entity';
 import { Expose } from 'class-transformer';
 import { QuestionPackEntity } from './question-pack.entity';
@@ -8,7 +8,7 @@ import { UserEntity } from './user.entity';
 
 @Entity('teachers')
 export class TeacherEntity extends CommonBaseEntity {
-  @PrimaryColumn()
+  @PrimaryGeneratedColumn()
   id: number;
 
   @Column()

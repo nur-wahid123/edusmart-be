@@ -11,6 +11,9 @@ import { QuestionModule } from './modules/question/question.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { SchoolModule } from './modules/school/school.module';
 import { ImageModule } from './modules/image/image.module';
+import { TeacherModule } from './modules/teacher/teacher.module';
+import { ClassesModule } from './modules/classes/classes.module';
+import { StudentModule } from './modules/student/student.module';
 
 @Module({
   imports: [
@@ -58,7 +61,10 @@ import { ImageModule } from './modules/image/image.module';
     // MinioModule,
     QuestionModule,
     SchoolModule,
-    ImageModule
+    TeacherModule,
+    ImageModule, 
+    ClassesModule,
+    StudentModule
   ],
   controllers: [AppController],
   providers: [AppService],

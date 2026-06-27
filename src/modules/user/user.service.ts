@@ -9,6 +9,15 @@ import { UpdateSchoolAdminDto } from './dto/update-school-admin.dto';
 
 @Injectable()
 export class UserService {
+
+  async findOne(id:string){
+    const user = await this.userRepository.findOne({
+      where: { id: +id },
+      select: { id: true, username: true },
+    });
+    return user;
+  }
+  
     deleteSchoolAdmin(id: string, payload: JwtPayload) {
       throw new Error('Method not implemented.');
     }
@@ -46,6 +55,27 @@ export class UserService {
     generatePassword(password: string): string | PromiseLike<string> {
         const passwordHash = this.hashPassword.generate(password);
         return passwordHash;
+    }
+
+    getUser(payload: JwtPayload) {
+      if (payload.sub) {
+        return this.userRepository.findOne({
+          where: { id: payload.sub },
+          select: {
+            password: false,
+            email: true,
+            id: true,
+            userType: true,
+            username: true,
+            name: true,
+          },
+        });
+      }
+      throw new InternalServerErrorException('Internal server error.');
+    }
+
+    isPasswordMatch(password: string, hashedPassword: string) {
+      return this.hashPassword.compare(password, hashedPassword);
     }
 
     async checkUsernameAndEmailExistanceOnDB(username: string, email: string) {

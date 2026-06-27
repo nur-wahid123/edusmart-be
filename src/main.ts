@@ -30,8 +30,7 @@ async function bootstrap() {
   const corsDev: string[] = process?.env?.CORS_DEV?.split(',') ?? ['null'];
   const corsStg: string[] = process?.env?.CORS_STG?.split(',') ?? ['null'];
   app.setGlobalPrefix(`api/backend`);
-  const appModule = await NestFactory.createApplicationContext(AppModule);
-  const authService = appModule.get(AuthService);
+  const authService = app.get(AuthService);
   await authService.init();
   app.enableCors({
     origin: [...corsDev, ...corsStg],

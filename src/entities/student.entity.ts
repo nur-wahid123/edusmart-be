@@ -3,7 +3,6 @@ import { Expose } from 'class-transformer';
 import { ClassEntity } from './class.entity';
 import { TestGroupEntity } from './test-group.entity';
 import { ExamAttemptEntity } from './exam-attempt.entity';
-import { BaseSchoolEntity } from './base-school.entity';
 import { CommonBaseEntity } from './common-base.entity';
 import { SchoolEntity } from './school.entity';
 
@@ -28,7 +27,7 @@ export class StudentEntity extends CommonBaseEntity {
   @Expose({ name: "test_groups" })
   public testGroups: TestGroupEntity[];
 
-  @OneToMany(() => ExamAttemptEntity, (examAttempt) => examAttempt.student, { cascade: true })
+  @OneToMany(() => ExamAttemptEntity, (examAttempt) => examAttempt.student)
   @Expose({ name: "exam_attempt" })
   public examAttempts: ExamAttemptEntity[];
 

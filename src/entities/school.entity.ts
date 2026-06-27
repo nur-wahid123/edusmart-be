@@ -73,27 +73,27 @@ export class SchoolEntity extends CommonBaseEntity {
 
     // Relation
 
-    @OneToMany(() => UserEntity, (user) => user.school, { cascade: true })
+    @OneToMany(() => UserEntity, (user) => user.school)
     users: UserEntity[];
 
-    @OneToMany(() => ClassEntity, (classes) => classes.school, { cascade: true })
+    @OneToMany(() => ClassEntity, (classes) => classes.school)
     classes: ClassEntity[];
 
-    @OneToMany(() => StudentEntity, (student) => student.school, { cascade: true })
+    @OneToMany(() => StudentEntity, (student) => student.school)
     students: StudentEntity[];
 
-    @OneToMany(() => TestGroupEntity, (testGroup) => testGroup.school, { cascade: true })
+    @OneToMany(() => TestGroupEntity, (testGroup) => testGroup.school)
     @Expose({ name: "test_groups" })
     testGroups: TestGroupEntity[];
 
-    @OneToMany(() => ExamEntity, (exam) => exam.school, { cascade: true })
+    @OneToMany(() => ExamEntity, (exam) => exam.school)
     exams: ExamEntity[];
 
-    @OneToMany(() => QuestionPackEntity, (questionPack) => questionPack.school, { cascade: true })
+    @OneToMany(() => QuestionPackEntity, (questionPack) => questionPack.school)
     @Expose({ name: "question_packs" })
     questionPacks: QuestionPackEntity[];
 
-    @OneToMany(() => ExamSessionEntity, (examSession) => examSession.school, { cascade: true })
+    @OneToMany(() => ExamSessionEntity, (examSession) => examSession.school)
     @Expose({ name: "exam_sessions" })
     examSessions: ExamSessionEntity[];
 }

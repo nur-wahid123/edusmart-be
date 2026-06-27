@@ -14,13 +14,13 @@ export class QuestionPackEntity extends CommonBaseEntity{
   @Column()
   name: string;
 
-  @ManyToMany(()=> QuestionEntity, (question)=>question.questionPacks, { cascade: true })
+  @ManyToMany(()=> QuestionEntity, (question)=>question.questionPacks)
   questions: QuestionEntity[]; // Array of question objects
 
   @ManyToOne(()=>TeacherEntity, (teacher)=>teacher.questionPack)
   teacher: TeacherEntity;
 
-  @OneToMany(() => ExamEntity, (exam) => exam.questionPack, { cascade: true })
+  @OneToMany(() => ExamEntity, (exam) => exam.questionPack)
   @Expose({ name: "exams" })
   public exams: ExamEntity[];
 

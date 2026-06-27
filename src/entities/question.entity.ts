@@ -23,7 +23,7 @@ export class QuestionEntity extends CommonBaseEntity {
     @Column()
     explanation: string;
 
-    @ManyToMany(() => QuestionPackEntity, (questionPack) => questionPack.questions, { cascade: true })
+    @ManyToMany(() => QuestionPackEntity, (questionPack) => questionPack.questions)
     @JoinTable()
     @Expose({ name: "question_pack" })
     public questionPacks: QuestionPackEntity[]

@@ -27,7 +27,6 @@ export class MinioService {
       forcePathStyle: process.env.MINIO_FORCE_PATH_STYLE === 'true',
     });
   }
-
   async uploadBuffer(key: string, buffer: Buffer, contentType: string) {
     try {
       const cmd = new PutObjectCommand({
@@ -35,7 +34,6 @@ export class MinioService {
         Key: key,
         Body: buffer,
         ContentType: contentType,
-        ChecksumAlgorithm: undefined
       });
       await this.client.send(cmd);
       return { key };
@@ -44,7 +42,6 @@ export class MinioService {
       throw new InternalServerErrorException('internal server error');
     }
   }
-  
   async getObjectStream(key: string): Promise<Readable> {
     try {
       const cmd = new GetObjectCommand({
